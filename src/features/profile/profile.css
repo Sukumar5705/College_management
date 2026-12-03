@@ -1,0 +1,8 @@
+.avatar-block { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-2) 0; }
+.avatar-block__pic { position: relative; } .avatar--xl { width: 96px; height: 96px; font-size: 28px; border: 3px solid #fff; box-shadow: var(--shadow-card); }
+.avatar-block__cam { position: absolute; right: -2px; bottom: 0; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: var(--color-action-primary); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.sec-h { font-size: var(--font-size-lg); font-weight: 500; display: flex; gap: 8px; align-items: center; } .sec-p { font-size: var(--font-size-sm); margin: 4px 0 var(--space-4); }
+.locked { display: flex; justify-content: space-between; align-items: center; background: var(--color-surface-muted); border-radius: var(--radius-control); padding: 14px; color: var(--color-text-secondary); }
+.form-field__input[type=date] { min-height: 46px; }
+.profile-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--space-3); position: sticky; bottom: 12px; }
+.form-field__input { background: var(--color-surface-muted); border-color: transparent; }

@@ -1,0 +1,8 @@
+.mem-days { font-size: var(--font-size-sm); } .mem-days b { font-size: 36px; font-weight: 700; }
+.cyc { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: var(--space-4); position: relative; }
+.cyc::before { content: ''; position: absolute; left: 14px; right: 14px; top: 13px; height: 2px; background: linear-gradient(90deg, var(--color-action-primary) 0 50%, var(--color-surface-muted-strong) 50%); }
+.cyc > div { display: flex; flex-direction: column; gap: 3px; position: relative; font-size: var(--font-size-sm); }
+.cyc small { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+.cyc__mid { align-items: center; } .cyc__end { align-items: flex-end; }
+.cyc__dot { width: 14px; height: 14px; border-radius: 50%; background: var(--color-action-primary); border: 3px solid #fff; margin: 7px 0; box-shadow: 0 0 0 1px var(--color-border-strong); }
+.cyc .tile { z-index: 1; }

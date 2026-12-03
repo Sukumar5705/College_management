@@ -1,0 +1,35 @@
+@import './tokens.css';
+
+/* App shell: centers the mobile layout on wider (desktop) viewports,
+   matches the Figma phone canvas 1:1 below --app-max-width. */
+.app-shell {
+  width: 100%;
+  max-width: var(--app-max-width);
+  min-height: 100vh;
+  background: var(--color-background);
+  position: relative;
+  margin: 0 auto;
+}
+
+@media (min-width: 431px) {
+  .app-shell {
+    box-shadow: var(--shadow-pop);
+    border-inline: 1px solid var(--color-border);
+  }
+}
+
+@media (max-width: 320px) {
+  :root {
+    --font-size-xxl: 26px;
+    --font-size-xl: 21px;
+  }
+}
+
+.app-content {
+  padding: var(--space-4) var(--space-4) calc(var(--bottom-nav-height) + var(--space-6) + var(--safe-area-bottom));
+  overflow-x: hidden;
+}
+
+.app-content--no-nav {
+  padding-bottom: var(--space-6);
+}

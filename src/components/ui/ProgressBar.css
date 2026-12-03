@@ -1,0 +1,28 @@
+.progress__label {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.progress__track {
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted-strong);
+  overflow: hidden;
+}
+
+.progress--default .progress__track { height: 8px; }
+.progress--compact .progress__track { height: 5px; }
+.progress--large .progress__track { height: 12px; }
+
+.progress__fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 0.3s ease;
+}
+
+.progress__fill--default { background: var(--color-action-primary); }
+.progress__fill--success { background: var(--color-status-success-text); }
+.progress__fill--warning { background: var(--color-status-warning-text); }
+.progress__fill--danger { background: var(--color-status-danger-text); }

@@ -1,0 +1,16 @@
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-background);
+}
+
+.page-header__start { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.page-header__title { font-size: var(--font-size-md); font-weight: 700; }
+.page-header__subtitle { font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.page-header__actions { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
+
+.page-header--flush { padding: 0; background: transparent; }
+.page-header--flush .page-header__title { font-size: var(--font-size-md); }

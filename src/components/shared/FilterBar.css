@@ -1,0 +1,33 @@
+.filter-bar {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+
+.filter-bar__chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.filter-bar__chip--active {
+  background: var(--color-action-primary);
+  color: var(--color-text-inverse);
+  border-color: transparent;
+}
+
+.filter-bar__count {
+  font-size: var(--font-size-xs);
+  opacity: 0.7;
+}

@@ -1,0 +1,32 @@
+.icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.icon-btn--sm { width: 32px; height: 32px; }
+.icon-btn--md { width: 40px; height: 40px; }
+.icon-btn--lg { width: 48px; height: 48px; }
+
+.icon-btn--default { background: var(--color-surface); color: var(--color-text-primary); }
+.icon-btn--dark { background: var(--color-action-primary); color: var(--color-text-inverse); border-color: transparent; }
+.icon-btn--muted { background: var(--color-surface-muted); color: var(--color-text-primary); border-color: transparent; }
+
+.icon-btn:active { transform: scale(0.95); }
+
+.icon-btn__dot {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-status-danger-text);
+  border: 2px solid var(--color-surface);
+}

@@ -1,0 +1,12 @@
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-pill);
+  padding: 10px 14px;
+}
+
+.search-bar__icon { color: var(--color-text-tertiary); display: flex; }
+.search-bar__input { flex: 1; border: none; background: transparent; outline: none; }
+.search-bar__clear { border: none; background: none; font-size: 18px; color: var(--color-text-tertiary); cursor: pointer; line-height: 1; }

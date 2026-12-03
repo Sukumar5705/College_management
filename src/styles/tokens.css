@@ -1,0 +1,69 @@
+:root {
+  /* Color */
+  --color-background: #F4F5F7;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F2F4;
+  --color-surface-muted-strong: #E9EAED;
+  --color-border: #E7E8EC;
+  --color-border-strong: #D9DBE0;
+
+  --color-text-primary: #12141A;
+  --color-text-secondary: #6B7280;
+  --color-text-tertiary: #9CA3AF;
+  --color-text-inverse: #FFFFFF;
+
+  --color-action-primary: #12141A;
+  --color-action-primary-hover: #22242C;
+  --color-action-primary-active: #06070A;
+
+  --color-status-success-bg: #DCFCE7;
+  --color-status-success-text: #15803D;
+  --color-status-warning-bg: #FEF3C7;
+  --color-status-warning-text: #B45309;
+  --color-status-danger-bg: #FEE2E2;
+  --color-status-danger-text: #DC2626;
+  --color-status-neutral-bg: #F1F2F4;
+  --color-status-neutral-text: #6B7280;
+  --color-status-info-bg: #DBEAFE;
+  --color-status-info-text: #1D4ED8;
+
+  /* Radius */
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+  --radius-sm: 8px;
+
+  /* Shadow */
+  --shadow-card: 0 1px 2px rgba(15, 17, 21, 0.04), 0 8px 24px rgba(15, 17, 21, 0.06);
+  --shadow-pop: 0 4px 14px rgba(15, 17, 21, 0.12);
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 13px;
+  --font-size-md: 15px;
+  --font-size-lg: 18px;
+  --font-size-xl: 24px;
+  --font-size-xxl: 30px;
+
+  /* Layout */
+  --app-max-width: 430px;
+  --bottom-nav-height: 64px;
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root {
+  --color-accent: #D9F24A;
+  --color-accent-text: #1A1F00;
+  --color-info-surface: #DDE6FA;
+  --font-size-2xs: 10px;
+}

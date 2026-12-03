@@ -1,0 +1,8 @@
+.metric-card { display: flex; flex-direction: column; gap: var(--space-1); }
+.metric-card__icon { margin-bottom: var(--space-2); }
+.metric-card__label { font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.metric-card__value { font-size: var(--font-size-xl); font-weight: 700; }
+.metric-card__value--success { color: var(--color-status-success-text); }
+.metric-card__value--warning { color: var(--color-status-warning-text); }
+.metric-card__value--danger { color: var(--color-status-danger-text); }
+.metric-card__caption { font-size: var(--font-size-xs); color: var(--color-text-tertiary); }

@@ -1,0 +1,6 @@
+import type { PropsWithChildren } from 'react';
+import { BrowserRouter } from 'react-router-dom';
+
+export default function AppProviders({ children }: PropsWithChildren) {
+  return <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>{children}</BrowserRouter>;
+}

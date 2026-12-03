@@ -1,0 +1,32 @@
+.home-brand { width: 40px; height: 40px; border-radius: 12px; background: var(--color-action-primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.home-greet { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.home-greet h2 { font-size: var(--font-size-xl); font-weight: 700; letter-spacing: -.01em; }
+.home-greet p { font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-top: 4px; }
+.date-pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--color-border-strong); background: var(--color-surface); border-radius: var(--radius-pill); padding: 8px 12px; font-size: var(--font-size-sm); font-weight: 500; white-space: nowrap; }
+.seat-card__desk { display: flex; justify-content: space-between; align-items: center; margin: var(--space-2) 0 var(--space-3); }
+.seat-card__desk strong { font-size: 36px; letter-spacing: -.02em; }
+.seat-card__desk span { font-size: var(--font-size-lg); color: var(--color-text-secondary); margin-left: 6px; }
+.seat-card__info { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.seat-card__info small { display: flex; align-items: center; gap: 4px; color: var(--color-text-secondary); font-size: var(--font-size-xs); }
+.seat-card__info b { display: block; font-size: var(--font-size-md); margin: 4px 0 2px; }
+.seat-card__info em { font-style: normal; font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.seat-card__branch { grid-column: 1 / -1; border-top: 1px solid var(--color-border-strong); padding-top: var(--space-3); }
+.seat-card__actions { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); margin-top: var(--space-4); }
+.membership-row { display: flex; align-items: center; gap: var(--space-3); }
+.membership-row h3 { font-size: var(--font-size-xl); font-weight: 700; }
+.membership-valid { display: flex; justify-content: space-between; font-size: var(--font-size-sm); margin: var(--space-4) 0 var(--space-2); color: var(--color-text-secondary); }
+.membership-valid b { color: var(--color-text-primary); font-weight: 500; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.mini-card h3 { font-size: var(--font-size-sm); font-weight: 600; }
+.mini-card .big { font-size: var(--font-size-xl); font-weight: 700; margin: var(--space-2) 0 2px; }
+.mini-card .sub { font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.mini-card hr { border: none; border-top: 1px solid var(--color-border); margin: var(--space-3) 0 var(--space-2); }
+.mini-card .btn { width: 100%; justify-content: space-between; margin-top: var(--space-2); }
+.quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.quick-tile { display: flex; align-items: center; gap: var(--space-2); text-align: left; padding: var(--space-3); width: 100%; }
+.quick-tile b { display: block; font-size: var(--font-size-sm); }
+.quick-tile small { font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.recent-req { display: flex; align-items: center; gap: var(--space-3); }
+.recent-req h4 { font-size: var(--font-size-md); font-weight: 700; }
+.recent-req p { font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-top: 4px; }
+.recent-req small { font-size: var(--font-size-xs); color: var(--color-text-tertiary); }
