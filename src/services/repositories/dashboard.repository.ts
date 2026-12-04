@@ -4,5 +4,4 @@ export interface DashboardRepository {
   getOperations(): Promise<OperationsDashboardData>;
   getOwner(): Promise<OwnerDashboardData>;
   getHistory(): Promise<ActivityRecord[]>;
-  getStudentDirectory(): Promise<{ id: string; name: string; seat: string; plan: string; status: string }[]>;
 }

@@ -24,8 +24,8 @@ export const OwnerDashboard: React.FC = () => {
   const navigate = useNavigate();
   const state = useAsync(() => repositories.dashboard.getOwner());
   return (
-    <div className="stack own">
-      <PageHeader className="page-header--flush" title="Abhyasika" subtitle="Owner Dashboard"
+    <div className="stack stack--wide own own--grid">
+      <PageHeader className="page-header--flush desktop-hidden" title="Abhyasika" subtitle="Owner Dashboard"
         leading={<span className="home-brand tile tile--dark" style={{ borderRadius: 12 }}><GraduationCap size={18} /></span>}
         actions={<><IconButton aria-label="Notifications" size="sm" showDot icon={<Bell size={14} />} /><IconButton aria-label="Profile" size="sm" variant="dark" icon={<span style={{ fontSize: 10 }}>TP</span>} /></>} />
       <AsyncBoundary state={state}>

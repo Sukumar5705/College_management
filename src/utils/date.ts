@@ -11,3 +11,5 @@ export const formatDuration = (min: number) => `${Math.floor(min / 60)}h ${Strin
 export const monthStartOffset = (iso: string) => { const { y, m } = p(iso); return (new Date(y, m, 1).getDay() + 6) % 7; };
 export const monthLabel = (month: string) => { const [y, m] = month.split('-').map(Number); return `${['January','February','March','April','May','June','July','August','September','October','November','December'][m - 1].toUpperCase()} ${y}`; };
 export const daysBetween = (a: string, b: string) => Math.round((Date.UTC(...(Object.values(p(b)) as [number, number, number])) - Date.UTC(...(Object.values(p(a)) as [number, number, number]))) / 864e5);
+
+export const addDays = (iso: string, n: number) => { const { y, m, d } = p(iso); return new Date(Date.UTC(y, m, d + n)).toISOString().slice(0, 10); };

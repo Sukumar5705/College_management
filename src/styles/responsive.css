@@ -1,7 +1,6 @@
 @import './tokens.css';
 
-/* App shell: centers the mobile layout on wider (desktop) viewports,
-   matches the Figma phone canvas 1:1 below --app-max-width. */
+/* Phone-width shell. Used by the dev component showcase; production layouts use AppShell (layouts/shell.css). */
 .app-shell {
   width: 100%;
   max-width: var(--app-max-width);

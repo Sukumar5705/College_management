@@ -1,0 +1,4 @@
+.sheet-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15, 17, 21, .45); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: var(--app-max-width); background: var(--color-surface); border-radius: 24px 24px 0 0; padding: var(--space-5) var(--space-4) calc(var(--space-6) + var(--safe-area-bottom)); max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-4); animation: sheet-up .2s ease; }
+.sheet__head { display: flex; justify-content: space-between; align-items: center; } .sheet__head h2 { font-size: var(--font-size-lg); font-weight: 700; }
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }

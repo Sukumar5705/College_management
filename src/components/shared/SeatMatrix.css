@@ -10,6 +10,7 @@
 .seat:disabled { cursor: default; }
 .seat--occupied { background: var(--color-surface-muted); color: var(--color-text-primary); }
 .seat--available { background: transparent; color: var(--color-text-tertiary); border-color: var(--color-border); font-weight: 500; }
+.seat--maintenance { background: repeating-linear-gradient(45deg, var(--color-surface-muted), var(--color-surface-muted) 4px, var(--color-surface-muted-strong) 4px, var(--color-surface-muted-strong) 8px); color: var(--color-text-tertiary); text-decoration: line-through; }
 .seat--reserved, .seat--pod { background: var(--color-action-primary); color: var(--color-text-inverse); }
 .seat--picked { outline: 2px solid var(--color-accent); outline-offset: 1px; }
 .seat__dot { width: 6px; height: 6px; border-radius: 50%; }
@@ -20,3 +21,4 @@
 .seat-legend__dot--occupied { background: var(--color-surface-muted-strong); }
 .seat-legend__dot--reserved { background: var(--color-action-primary); }
 .seat-legend__dot--available { border: 1px solid var(--color-border-strong); }
+.seat-legend__dot--maint { background: repeating-linear-gradient(45deg, #E9EAED, #E9EAED 2px, #fff 2px, #fff 4px); border: 1px solid var(--color-border-strong); }

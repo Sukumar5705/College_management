@@ -59,6 +59,7 @@
   --app-max-width: 430px;
   --bottom-nav-height: 64px;
   --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --header-height: 64px;
 }
 
 :root {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeftRight, Building2, CheckCircle2, CirclePause, Download, IdCard, Wallet, Wrench, UserPlus } from 'lucide-react';
+import { LogIn, ArrowLeftRight, Building2, CheckCircle2, CirclePause, Download, IdCard, Wallet, Wrench, UserPlus } from 'lucide-react';
 import type { ActivityRecord } from '../../data/contracts/dashboard';
 import type { ActivityItemProps } from '../../components/shared/ActivityItem';
 import { StatusBadge } from '../../components/ui/StatusBadge';
@@ -7,10 +7,10 @@ import { IconButton } from '../../components/ui/IconButton';
 import { formatRupees } from '../../utils/currency';
 
 const ICON: Record<ActivityRecord['kind'], React.ReactNode> = {
-  admission: <IdCard size={16} />, payment: <CheckCircle2 size={16} color="#15803D" />, swap: <ArrowLeftRight size={16} />, pause: <CirclePause size={16} />, facility: <Wrench size={16} />,
+  admission: <IdCard size={16} />, payment: <CheckCircle2 size={16} color="#15803D" />, swap: <ArrowLeftRight size={16} />, pause: <CirclePause size={16} />, facility: <Wrench size={16} />, checkin: <LogIn size={16} />,
 };
 const OWNER_ICON: Record<ActivityRecord['kind'], React.ReactNode> = {
-  admission: <UserPlus size={14} color="#15803D" />, payment: <Wallet size={14} color="#B45309" />, swap: <ArrowLeftRight size={14} color="#1D4ED8" />, pause: <CirclePause size={14} />, facility: <Building2 size={14} color="#B45309" />,
+  admission: <UserPlus size={14} color="#15803D" />, payment: <Wallet size={14} color="#B45309" />, swap: <ArrowLeftRight size={14} color="#1D4ED8" />, pause: <CirclePause size={14} />, facility: <Building2 size={14} color="#B45309" />, checkin: <LogIn size={14} />,
 };
 /** Domain ActivityRecord -> presentational ActivityItem props. The only place that decision is made. */
 export function toActivityItem(a: ActivityRecord, variant: 'staff' | 'owner' = 'staff'): ActivityItemProps {

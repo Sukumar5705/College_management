@@ -1,5 +1,5 @@
 import type { Id, Rupees } from './common';
-export type ActivityKind = 'admission' | 'payment' | 'swap' | 'pause' | 'facility';
+export type ActivityKind = 'admission' | 'payment' | 'swap' | 'pause' | 'facility' | 'checkin';
 export interface ActivityRecord { id: Id; kind: ActivityKind; title: string; subtitle: string; timeLabel: string; badge?: string; amount?: Rupees; }
 export interface StudentHomeData {
   studentFirstName: string; todayLabel: string; seat: { code: string; zone: string; floorDesk: string; shift: string; shiftWindow: string; room: string; roomName: string; branch: string };

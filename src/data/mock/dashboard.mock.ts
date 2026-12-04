@@ -38,8 +38,3 @@ export const ownerDashboard: OwnerDashboardData = {
     act({ id: 'o5', kind: 'facility', title: 'Facility issue reported', subtitle: 'AC cooling lower • Room A Unit 2', timeLabel: '3h ago' }) ],
 };
 export const staffHistory: ActivityRecord[] = [...staffActivity, ...ownerDashboard.activity];
-export const studentDirectory = [
-  { id: 'stu-001', name: 'Rahul Sharma', seat: 'A-24', plan: 'Monthly AC', status: 'ACTIVE' }, { id: 'stu-002', name: 'Priya Kulkarni', seat: 'B-07', plan: 'Monthly', status: 'ACTIVE' },
-  { id: 'stu-003', name: 'Amit Shinde', seat: 'A-04', plan: 'Full Day', status: 'EXPIRING' }, { id: 'stu-004', name: 'Rohan Deshmukh', seat: 'B-14', plan: 'Full Day', status: 'ACTIVE' },
-  { id: 'stu-005', name: 'Sneha Joshi', seat: 'C-08', plan: 'Morning', status: 'EXPIRED' },
-];

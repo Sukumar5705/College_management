@@ -50,6 +50,7 @@ export const SeatLegend: React.FC<{ totals: SeatMap['totals'] }> = ({ totals }) 
     <span><i className="seat-legend__dot seat-legend__dot--occupied" />Occupied ({totals.occupied})</span>
     <span><i className="seat-legend__dot seat-legend__dot--reserved" />Reserved / Selected ({totals.reserved})</span>
     <span><i className="seat-legend__dot seat-legend__dot--available" />Available ({totals.available})</span>
+    {totals.maintenance != null && <span><i className="seat-legend__dot seat-legend__dot--maint" />Maintenance ({totals.maintenance})</span>}
   </div>
 );
 export default SeatMatrix;

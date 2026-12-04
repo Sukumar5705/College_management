@@ -1,16 +1,5 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
-import { BottomNavigation } from '../components/navigation/BottomNavigation';
-import { studentNavigation } from '../components/navigation/navigationConfig';
-import '../styles/responsive.css';
+import { AppShell } from './AppShell';
 
-export const StudentLayout: React.FC = () => (
-  <div className="app-shell">
-    <main className="app-content">
-      <Outlet />
-    </main>
-    <BottomNavigation items={studentNavigation} presentation="icon-label" activePill width="full" />
-  </div>
-);
-
+export const StudentLayout: React.FC = () => <AppShell role="student" />;
 export default StudentLayout;

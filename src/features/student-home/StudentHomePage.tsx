@@ -13,9 +13,9 @@ export const StudentHomePage: React.FC = () => {
   const navigate = useNavigate();
   const state = useAsync(() => repositories.dashboard.getStudentHome());
   return (
-    <div className="stack">
+    <div className="stack stack--wide home-grid">
       <PageHeader
-        className="page-header--flush" title="Abhyasika" subtitle="Student Portal"
+        className="page-header--flush desktop-hidden" title="Abhyasika" subtitle="Student Portal"
         leading={<span className="home-brand"><GraduationCap size={20} /></span>}
         actions={<>
           <IconButton aria-label="Notifications" showDot icon={<Bell size={16} />} onClick={() => navigate('/facilities')} />
@@ -24,20 +24,20 @@ export const StudentHomePage: React.FC = () => {
       />
       <AsyncBoundary state={state}>
         {(d) => (
-          <>
-            <div className="home-greet">
+          <div className="desk-grid home-cols">
+            <div className="home-greet area-greet">
               <div><h2>Good morning, {d.studentFirstName}</h2><p>Here's your study space for today.</p></div>
               <span className="date-pill"><CalendarDays size={14} />{d.todayLabel}</span>
             </div>
-            <MySeatCard seat={d.seat} navigate={navigate} />
-            <MembershipCard data={d.membership} onClick={() => navigate('/membership')} />
-            <div className="duo">
+            <div className="area-seat"><MySeatCard seat={d.seat} navigate={navigate} /></div>
+            <div className="area-mem"><MembershipCard data={d.membership} onClick={() => navigate('/membership')} /></div>
+            <div className="duo area-duo">
               <FeesCard data={d.fees} onClick={() => navigate('/fees')} />
               <AttendanceCard data={d.attendance} onClick={() => navigate('/attendance')} />
             </div>
-            <QuickActions navigate={navigate} />
-            <RecentRequestCard data={d.recentRequest} navigate={navigate} />
-          </>
+            <div className="area-quick"><QuickActions navigate={navigate} /></div>
+            <div className="area-recent"><RecentRequestCard data={d.recentRequest} navigate={navigate} /></div>
+          </div>
         )}
       </AsyncBoundary>
     </div>

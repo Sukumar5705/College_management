@@ -45,3 +45,6 @@
 .bottom-nav--active-label .bottom-nav__item { flex-direction: row; gap: 6px; padding: 10px 12px; }
 .bottom-nav--active-label .bottom-nav__label { font-size: var(--font-size-sm); }
 .bottom-nav--icon-label .bottom-nav__item { padding: 8px 6px; }
+
+/* the sidebar replaces the bottom navigation on tablets and desktops */
+@media (min-width: 768px) { .bottom-nav { display: none; } }

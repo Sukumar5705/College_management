@@ -21,3 +21,9 @@ export type NavIconKey = string;
 
 NavIcons.seat = (p?: object) => <svg {...base} {...p}><path d="M5 11V7a3 3 0 013-3h8a3 3 0 013 3v4M3 12a2 2 0 014 0v3h10v-3a2 2 0 014 0v6H3v-6zM6 18v2M18 18v2" /></svg>;
 NavIcons.fees = NavIcons.receipt;
+
+NavIcons.card = (p?: object) => <svg {...base} {...p}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18M7 15h4" /></svg>;
+NavIcons.wrench = (p?: object) => <svg {...base} {...p}><path d="M14.7 6.3a4 4 0 005.4 5.4l-9.4 9.4a2.1 2.1 0 01-3-3l9.4-9.4a4 4 0 01-2.4-2.4z" /></svg>;
+NavIcons.user = (p?: object) => <svg {...base} {...p}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>;
+NavIcons.qr = (p?: object) => <svg {...base} {...p}><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4" /></svg>;
+NavIcons.inbox = (p?: object) => <svg {...base} {...p}><path d="M3 13l3-8h12l3 8v6H3v-6z" /><path d="M3 13h5l1 3h6l1-3h5" /></svg>;

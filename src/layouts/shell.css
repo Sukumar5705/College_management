@@ -1,0 +1,50 @@
+/* ---- Responsive application shell ---- */
+.web-shell { --sidebar-w: 248px; display: block; width: 100%; min-height: 100vh; background: var(--color-background); }
+.web-main { min-width: 0; min-height: 100vh; display: flex; flex-direction: column; }
+.web-main > .app-content { flex: 1; }
+
+/* phones: the original single-column mobile experience */
+@media (max-width: 767px) {
+  .sidenav { display: none; }
+  .web-main { max-width: 640px; margin: 0 auto; }
+}
+
+/* tablet + desktop: sidebar + flexible content */
+@media (min-width: 768px) {
+  .web-shell { display: grid; grid-template-columns: 76px minmax(0, 1fr); }
+  .web-main > .app-content, .web-main > .app-content.app-content--no-nav { padding: var(--space-6) var(--space-6) var(--space-8); }
+  .web-main > .app-content > .stack { max-width: 880px; margin-inline: auto; }
+  .web-main > .app-content > .stack.stack--wide { max-width: 1280px; }
+  .headline-lg { font-size: var(--font-size-xxl); }
+}
+@media (min-width: 1024px) {
+  .web-shell { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
+  .web-shell--collapsed { grid-template-columns: 76px minmax(0, 1fr); }
+  .web-main > .app-content, .web-main > .app-content.app-content--no-nav { padding: var(--space-8) var(--space-8) var(--space-8); }
+}
+
+/* utility: element only used on phones (its job is done by the sidebar / top header on larger screens) */
+@media (min-width: 768px) { .page-header.desktop-hidden { display: none; } }
+
+/* page headings become real headings on larger screens */
+@media (min-width: 768px) {
+  .page-header--flush .page-header__title { font-size: var(--font-size-xl); font-weight: 700; }
+  .page-header--flush .page-header__subtitle { font-size: var(--font-size-sm); }
+}
+
+/* ---- Desktop dashboard grids (phones keep the single column) ---- */
+.desk-grid { display: flex; flex-direction: column; gap: var(--space-4); }
+@media (min-width: 1024px) {
+  .home-cols { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-5); align-items: start;
+    grid-template-areas: "greet greet" "seat mem" "seat duo" "quick recent"; }
+  .home-cols > * { min-width: 0; }
+  .area-greet { grid-area: greet; } .area-seat { grid-area: seat; } .area-mem { grid-area: mem; } .area-duo { grid-area: duo; } .area-quick { grid-area: quick; } .area-recent { grid-area: recent; }
+  .ops-cols { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-5); align-items: start;
+    grid-template-areas: "top top" "matrix quick" "matrix act" "matrix pulse"; }
+  .ops-cols > * { min-width: 0; }
+  .area-top { grid-area: top; } .area-matrix { grid-area: matrix; } .ops-cols .area-quick { grid-area: quick; } .area-act { grid-area: act; } .area-pulse { grid-area: pulse; }
+  .web-main .own.own--grid { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
+  .web-main .own--grid > * { min-width: 0; }
+  .web-main .own--grid > .own-hdr, .web-main .own--grid > .own-chips, .web-main .own--grid > .section-header, .web-main .own--grid > .own-kpi, .web-main .own--grid > .own-kpi3, .web-main .own--grid > .own-quick, .web-main .own--grid > :last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 768px) and (max-width: 1023px) { .own--grid > .own-kpi3 { grid-template-columns: repeat(3, 1fr); } }
