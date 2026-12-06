@@ -15,6 +15,7 @@ export interface BottomNavigationProps {
   className?: string;
 }
 
+/** One configurable bottom navigation for Student, Operations and Owner layouts. */
 export const BottomNavigation: React.FC<BottomNavigationProps> = ({
   items, presentation = 'icon-label', activePill = true, tone = 'dark', width = 'full', className = '',
 }) => (

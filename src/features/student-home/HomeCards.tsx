@@ -89,7 +89,7 @@ export const QuickActions: React.FC<{ navigate: Nav }> = ({ navigate }) => {
   );
 };
 
-export const RecentRequestCard: React.FC<{ data: StudentHomeData['recentRequest']; navigate: Nav }> = ({ data, navigate }) => (
+export const RecentRequestCard: React.FC<{ data: NonNullable<StudentHomeData['recentRequest']>; navigate: Nav }> = ({ data, navigate }) => (
   <Card padding="lg">
     <div className="row row--between" style={{ marginBottom: 'var(--space-4)' }}>
       <h2 className="h-title" style={{ fontSize: 'var(--font-size-xl)' }}>Recent Request</h2>

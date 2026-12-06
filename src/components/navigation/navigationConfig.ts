@@ -52,13 +52,22 @@ export const operationsSidebar: SidebarItemConfig[] = [
   { key: 'check-in', label: 'Check-in', path: '/staff/check-in', icon: 'qr', section: 'Desk' },
   { key: 'requests', label: 'Requests', path: '/staff/requests', icon: 'inbox', section: 'Desk' },
   { key: 'seats', label: 'Seats', path: '/staff/seats', icon: 'seat', section: 'Desk' },
+  { key: 'facility', label: 'Facility tickets', path: '/staff/facility', icon: 'wrench', section: 'Desk' },
+  { key: 'profile', label: 'My profile', path: '/staff/profile', icon: 'user', section: 'Account' },
   { key: 'settings', label: 'Settings', path: '/staff/settings', icon: 'settings', section: 'Account' },
 ];
 
 export const ownerSidebar: SidebarItemConfig[] = [
   { key: 'dashboard', label: 'Dashboard', path: '/owner/dashboard', icon: 'dashboard', section: 'Business' },
   { key: 'students', label: 'Students', path: '/owner/students', icon: 'users', section: 'Business' },
-  { key: 'seats', label: 'Seats', path: '/owner/seats', icon: 'seat', section: 'Business' },
-  { key: 'fees', label: 'Fees', path: '/owner/fees', icon: 'fees', section: 'Business' },
-  { key: 'more', label: 'More', path: '/owner/more', icon: 'more', section: 'Account' },
+  { key: 'memberships', label: 'Memberships', path: '/owner/memberships', icon: 'card', section: 'Business' },
+  { key: 'fees', label: 'Fees & finance', path: '/owner/fees', icon: 'fees', section: 'Business' },
+  { key: 'branches', label: 'Branches', path: '/owner/branches', icon: 'dashboard', section: 'Administration' },
+  { key: 'seats', label: 'Seats & capacity', path: '/owner/seats', icon: 'seat', section: 'Administration' },
+  { key: 'staff', label: 'Staff', path: '/owner/staff', icon: 'user', section: 'Administration' },
+  { key: 'plans', label: 'Plans', path: '/owner/plans', icon: 'receipt', section: 'Administration' },
+  { key: 'attendance', label: 'Attendance', path: '/owner/attendance', icon: 'calendar', section: 'Reports' },
+  { key: 'facility', label: 'Facility', path: '/owner/facility', icon: 'wrench', section: 'Reports' },
+  { key: 'reports', label: 'Reports & export', path: '/owner/reports', icon: 'history', section: 'Reports' },
+  { key: 'more', label: 'Settings', path: '/owner/more', icon: 'settings', section: 'Account' },
 ];

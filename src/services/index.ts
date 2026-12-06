@@ -1,15 +1,15 @@
 import { serviceMode } from './serviceMode';
+import { adminMockRepository } from './mock/admin.mockRepository';
 import { dashboardMockRepository } from './mock/dashboard.mockRepository';
-import { studentMockRepository } from './mock/student.mockRepository';
-import { attendanceMockRepository, feesMockRepository, membershipMockRepository, seatingMockRepository } from './mock/simple.mockRepositories';
-import { requestsMockRepository } from './mock/requests.mockRepository';
 import { staffMockRepository } from './mock/staff.mockRepository';
-import { facilityTicketsMockRepository } from './mock/facilityTickets.mockRepository';
+import { studentMockRepository } from './mock/student.mockRepository';
+import { attendanceMockRepository, facilityTicketsMockRepository, feesMockRepository, membershipMockRepository, requestsMockRepository, seatingMockRepository } from './mock/student-views.mockRepositories';
+import { createHttpRepositories } from './http/httpRepositories';
 
-/** Single access point for data. Pages/hooks import `repositories`, never fixtures. */
+/** Repository set used by every page. Mock mode shares ONE in-memory database; HTTP mode talks to VITE_API_BASE_URL. */
 const mock = {
-  dashboard: dashboardMockRepository, student: studentMockRepository, attendance: attendanceMockRepository, fees: feesMockRepository,
-  membership: membershipMockRepository, seating: seatingMockRepository, requests: requestsMockRepository, facilityTickets: facilityTicketsMockRepository, staff: staffMockRepository,
+  dashboard: dashboardMockRepository, student: studentMockRepository, attendance: attendanceMockRepository, fees: feesMockRepository, membership: membershipMockRepository,
+  seating: seatingMockRepository, requests: requestsMockRepository, facilityTickets: facilityTicketsMockRepository, staff: staffMockRepository, admin: adminMockRepository,
 };
-if (serviceMode === 'http') console.warn('HTTP repositories are not implemented yet; falling back to mock repositories.');
-export const repositories = mock;
+export type Repositories = typeof mock;
+export const repositories: Repositories = serviceMode === 'http' ? createHttpRepositories() : mock;

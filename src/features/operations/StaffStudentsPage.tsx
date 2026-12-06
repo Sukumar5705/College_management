@@ -13,6 +13,8 @@ import { StatusBadge } from '../../components/ui/StatusBadge';
 import { mapMembershipStatus } from '../../components/ui/statusMappers';
 import { useAsync } from '../../hooks/useAsync';
 import { repositories } from '../../services';
+import { DataTable } from '../../components/shared/DataTable';
+import { formatDate } from '../../utils/date';
 import './staff.css';
 
 export const StaffStudentsPage: React.FC = () => {
@@ -32,10 +34,14 @@ export const StaffStudentsPage: React.FC = () => {
       <FilterBar activeValue={status} onChange={setStatus} options={[{ value: 'all', label: 'All', count: state.data?.length }, { value: 'ACTIVE', label: 'Active', count: count('ACTIVE') }, { value: 'EXPIRING', label: 'Expiring', count: count('EXPIRING') }, { value: 'EXPIRED', label: 'Expired', count: count('EXPIRED') }]} />
       <AsyncBoundary state={state}>
         {() => list.length === 0 ? <Card><EmptyState title="No students found" description="Try a different search or filter." /></Card> : (
-          <Card padding="md">{list.map((s) => (
+          <><div className="only-desktop"><DataTable caption="Students" rows={list} rowKey={(r) => r.id} onRowClick={(r) => navigate(`/staff/students/${r.id}`)} columns={[
+            { key: 'n', header: 'Student', sortValue: (r) => r.fullName, render: (r) => <><b>{r.fullName}</b><br /><small>{r.code}</small></> }, { key: 'p', header: 'Phone', render: (r) => r.phone },
+            { key: 'pl', header: 'Plan / shift', sortValue: (r) => r.plan, render: (r) => `${r.plan} • ${r.shift}` }, { key: 's', header: 'Seat', sortValue: (r) => r.seatCode ?? '', render: (r) => r.seatCode ?? 'No seat' },
+            { key: 'v', header: 'Valid till', sortValue: (r) => r.validTill, render: (r) => formatDate(r.validTill) }, { key: 'st', header: 'Status', sortValue: (r) => r.status, render: (r) => <StatusBadge {...mapMembershipStatus(r.status)} /> }]} /></div>
+          <Card padding="md" className="only-mobile">{list.map((s) => (
             <button key={s.id} className="srow" onClick={() => navigate(`/staff/students/${s.id}`)}>
               <Avatar name={s.fullName} /><div><b>{s.fullName}</b><small>{s.code} • {s.seatCode ? `Seat ${s.seatCode}` : 'No seat'} • {s.plan}</small></div><StatusBadge {...mapMembershipStatus(s.status)} />
-            </button>))}</Card>)}
+            </button>))}</Card></>)}
       </AsyncBoundary>
       <Button size="lg" fullWidth leadingIcon={<UserPlus size={18} />} onClick={() => navigate('/staff/students/new')}>Add Student</Button>
     </div>

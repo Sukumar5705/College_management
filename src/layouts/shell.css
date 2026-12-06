@@ -48,3 +48,7 @@
   .web-main .own--grid > .own-hdr, .web-main .own--grid > .own-chips, .web-main .own--grid > .section-header, .web-main .own--grid > .own-kpi, .web-main .own--grid > .own-kpi3, .web-main .own--grid > .own-quick, .web-main .own--grid > :last-child { grid-column: 1 / -1; }
 }
 @media (min-width: 768px) and (max-width: 1023px) { .own--grid > .own-kpi3 { grid-template-columns: repeat(3, 1fr); } }
+
+/* responsive table / card-list switch */
+.only-mobile { display: block; } .only-desktop { display: none; }
+@media (min-width: 768px) { .only-mobile { display: none; } .only-desktop { display: block; } }

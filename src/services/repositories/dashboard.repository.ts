@@ -1,7 +1,8 @@
-import type { OperationsDashboardData, OwnerDashboardData, StudentHomeData, ActivityRecord } from '../../data/contracts/dashboard';
+import type { Period } from '../../data/contracts/admin';
+import type { ActivityRecord, OperationsDashboardData, OwnerDashboardData, StudentHomeData } from '../../data/contracts/dashboard';
 export interface DashboardRepository {
   getStudentHome(): Promise<StudentHomeData>;
   getOperations(): Promise<OperationsDashboardData>;
-  getOwner(): Promise<OwnerDashboardData>;
+  getOwner(filters?: { branchId?: string; period?: Period }): Promise<OwnerDashboardData>;
   getHistory(): Promise<ActivityRecord[]>;
 }

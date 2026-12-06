@@ -1,3 +1,4 @@
+import { useCurrentStudent } from '../../hooks/useCurrentUser';
 import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle2, ChevronDown, CloudUpload, FileText, Grid2x2, Info, Lock, MapPin, X } from 'lucide-react';
@@ -17,20 +18,22 @@ const TYPES: { type: RequestType; title: string; sub: string }[] = [
 const MIN = 15, MAX = 300;
 
 export const CreateRequestPage: React.FC = () => {
+  const { data: me } = useCurrentStudent();
   const navigate = useNavigate();
   const fileRef = useRef<HTMLInputElement>(null);
   const [type, setType] = useState<RequestType>('SEAT_CHANGE');
-  const [seat, setSeat] = useState('A-31 (Study Hall A, Wing)');
-  const [reason, setReason] = useState('Need proximity to plug outlet for continuous laptop work.');
-  const [file, setFile] = useState<{ name: string; size: string } | null>({ name: 'seat_socket_reference.jpg', size: '1.2 MB' });
+  const [seat, setSeat] = useState('A6');
+  const [reason, setReason] = useState('');
+  const [file, setFile] = useState<{ name: string; size: string } | null>(null);
   const [policy, setPolicy] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
   const ok = reason.trim().length >= MIN;
   const submit = async () => {
     if (!ok) return;
-    setBusy(true);
-    await repositories.requests.create({ type, desiredSeat: seat, reason, attachmentName: file?.name });
-    navigate('/requests', { replace: true });
+    setBusy(true); setError('');
+    try { await repositories.requests.create({ type, desiredSeat: seat, reason, attachmentName: file?.name }); navigate('/requests', { replace: true }); }
+    catch (e) { setError(e instanceof Error ? e.message : 'Could not submit the request.'); setBusy(false); }
   };
   return (
     <div className="stack">
@@ -54,7 +57,7 @@ export const CreateRequestPage: React.FC = () => {
       <div className="sec-title"><h2>{TYPES.find((t) => t.type === type)?.title} Details</h2><StatusBadge variant="neutral" label="Relocation" /></div>
       <Card padding="md">
         <div className="row"><span className="tile">{REQUEST_ICON.SEAT_CHANGE}</span>
-          <div style={{ flex: 1 }}><span className="eyebrow">Current Seat</span><p style={{ fontSize: 'var(--font-size-xl)', fontWeight: 700 }}>A-24 <small className="u-text-secondary" style={{ fontSize: 'var(--font-size-xs)', fontWeight: 400 }}>• Study Hall A • Morning Shift</small></p></div>
+          <div style={{ flex: 1 }}><span className="eyebrow">Current Seat</span><p style={{ fontSize: 'var(--font-size-xl)', fontWeight: 700 }}>{me?.seatCode ?? '—'} <small className="u-text-secondary" style={{ fontSize: 'var(--font-size-xs)', fontWeight: 400 }}>• Your current desk</small></p></div>
           <Lock size={16} className="u-text-tertiary" /></div>
       </Card>
       <Card padding="md">
@@ -78,6 +81,7 @@ export const CreateRequestPage: React.FC = () => {
       </Card>
       <button className="accordion" aria-expanded={policy} onClick={() => setPolicy(!policy)}><span className="row" style={{ gap: 8 }}><Info size={14} />Desk Policy & Requirements</span><ChevronDown size={16} style={{ transform: policy ? 'rotate(180deg)' : undefined }} /></button>
       {policy && <Card padding="md"><div className="row" style={{ alignItems: 'flex-start' }}><Info size={16} color="#D9921A" /><div><b style={{ fontSize: 'var(--font-size-sm)' }}>Advance Notice</b><p className="u-text-secondary" style={{ fontSize: 'var(--font-size-sm)', marginTop: 4 }}>Desk relocations and pauses require minimum 24-hour advance notice. Dates must fall within your active cycle.</p></div></div></Card>}
+      {error && <div className="note" role="alert">{error}</div>}
       <Button size="lg" fullWidth disabled={!ok} loading={busy} onClick={submit}>Submit Request</Button>
       <p className="footnote">You can track status and response timeline in <b style={{ color: 'var(--color-text-primary)' }}>Requests</b>.</p>
     </div>

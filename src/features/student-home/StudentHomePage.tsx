@@ -36,7 +36,7 @@ export const StudentHomePage: React.FC = () => {
               <AttendanceCard data={d.attendance} onClick={() => navigate('/attendance')} />
             </div>
             <div className="area-quick"><QuickActions navigate={navigate} /></div>
-            <div className="area-recent"><RecentRequestCard data={d.recentRequest} navigate={navigate} /></div>
+            {d.recentRequest && <div className="area-recent"><RecentRequestCard data={d.recentRequest} navigate={navigate} /></div>}
           </div>
         )}
       </AsyncBoundary>

@@ -15,9 +15,12 @@ export const SeatSelectionPage: React.FC = () => {
   const overview = useAsync(() => repositories.seating.getOverview());
   const map = useAsync(() => repositories.seating.getSeatMap({ flat: true }));
   const [shift, setShift] = useState('morning');
-  const [selected, setSelected] = useState<string | null>('B5');
+  const [selected, setSelected] = useState<string | null>(null);
   const [quiet, setQuiet] = useState(true);
   const [done, setDone] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const submit = async () => { if (!selected) return; setBusy(true); setErr(''); try { await repositories.seating.requestSeat(selected, `Requested via seat selection (${quiet ? 'quiet zone' : 'any zone'})`); setDone(true); } catch (e) { setErr(e instanceof Error ? e.message : 'Could not submit the request.'); } finally { setBusy(false); } };
   return (
     <div className="stack">
       <AppBar title="Seat Selection" />
@@ -48,8 +51,9 @@ export const SeatSelectionPage: React.FC = () => {
                 </div>
                 <AsyncBoundary state={map}>{(m) => (<><SeatMatrix map={m} selected={selected} onSelect={(c) => setSelected(selected === c ? null : c)} /><SeatLegend totals={m.totals} /></>)}</AsyncBoundary>
               </Card>
-              <Button size="lg" fullWidth leadingIcon={<CircleCheck size={16} />} disabled={!selected} onClick={() => setDone(true)}>Confirm Selection{selected ? ` (${selected})` : ''}</Button>
-              {done && <div className="note" role="status">Seat {selected} submitted for desk-staff approval. Your allocation changes only after it is approved.</div>}
+              <Button size="lg" fullWidth leadingIcon={<CircleCheck size={16} />} disabled={!selected || done} loading={busy} onClick={submit}>Request seat{selected ? ` ${selected}` : ''}</Button>
+              {err && <div className="note" role="alert">{err}</div>}
+              {done && <div className="note" role="status">Seat {selected} requested. This is a request only: your allocation changes after desk staff approve it (see Requests).</div>}
               <Button variant="secondary" fullWidth leadingIcon={<ArrowLeftRight size={14} />} onClick={() => navigate('/requests/new')}>Request Seat Change from {o.allocation.seatCode}</Button>
             </>
           );

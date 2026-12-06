@@ -13,15 +13,16 @@ import './facilities.css';
 export const CreateTicketPage: React.FC = () => {
   const navigate = useNavigate();
   const [category, setCategory] = useState<TicketCategory>('cooling');
-  const [location, setLocation] = useState('Room A • Seat A-24');
+  const [location, setLocation] = useState('Room A • Seat A1');
   const [description, setDescription] = useState('');
   const [priority, setPriority] = useState<'High' | 'Normal'>('Normal');
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
   const [touched, setTouched] = useState(false);
   const err = description.trim().length < 10 ? 'Please describe the issue (min. 10 characters).' : '';
   const submit = async () => {
     setTouched(true); if (err) return;
-    setBusy(true); const t = await repositories.facilityTickets.create({ category, location, description, priority }); navigate(`/facilities/${t.id}`, { replace: true });
+    setBusy(true); setError(''); try { const t = await repositories.facilityTickets.create({ category, location, description, priority }); navigate(`/facilities/${t.id}`, { replace: true }); } catch (e) { setError(e instanceof Error ? e.message : 'Could not submit the ticket.'); setBusy(false); }
   };
   return (
     <div className="stack">
@@ -34,6 +35,7 @@ export const CreateTicketPage: React.FC = () => {
         <TextArea label="Description" rows={4} placeholder="What's wrong? e.g. AC makes a buzzing sound" value={description} onChange={(e) => setDescription(e.target.value)} error={touched ? err : undefined} />
         <div><p className="eyebrow" style={{ marginBottom: 8 }}>Priority</p><div className="prio">{(['Normal', 'High'] as const).map((p) => <Button key={p} variant={priority === p ? 'primary' : 'muted'} onClick={() => setPriority(p)}>{p}</Button>)}</div></div>
       </Card>
+      {error && <div className="note" role="alert">{error}</div>}
       <Button size="lg" fullWidth loading={busy} onClick={submit}>Submit Ticket</Button>
     </div>
   );

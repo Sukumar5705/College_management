@@ -27,7 +27,7 @@ export const shellConfig: Record<ShellRole, ShellConfig> = {
     bottom: { items: operationsNavigation, presentation: 'active-label', width: 'inline' },
   },
   owner: {
-    brand: { title: 'Abhyasika', subtitle: 'Owner Console' }, user: { name: 'Tejas Patil', role: 'Owner' }, context: 'Main Branch',
+    brand: { title: 'Abhyasika', subtitle: 'Owner Console' }, user: { name: 'Meera Kulkarni', role: 'Owner' }, context: 'All branches',
     profilePath: '/owner/more', tone: 'accent', sidebar: ownerSidebar,
     bottom: { items: ownerNavigation, presentation: 'icon-label', width: 'full' },
   },

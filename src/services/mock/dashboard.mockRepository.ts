@@ -1,18 +1,12 @@
 import type { DashboardRepository } from '../repositories/dashboard.repository';
-import { operationsDashboard, ownerDashboard, staffHistory, studentHome } from '../../data/mock/dashboard.mock';
-import { respond } from './latency';
-import { store } from './staffStore';
+import { session } from '../session';
+import { call } from './latency';
+import { getStaff } from './domain';
+import { activityFor, opsDashboard, ownerDashboard, studentHome } from './reports';
 
 export const dashboardMockRepository: DashboardRepository = {
-  getStudentHome: () => respond(studentHome),
-  /** Stats are derived from the live desk store, so admissions/check-ins/requests show up here. */
-  getOperations: () => respond({
-    ...operationsDashboard,
-    stats: { active: operationsDashboard.stats.active + store.admissions, present: operationsDashboard.stats.present + store.checkInsMade, pending: Math.max(0, operationsDashboard.stats.pending - store.duesPaid) },
-    pendingRequests: store.requests.filter((r) => r.status === 'PENDING_REVIEW').length,
-    occupied: operationsDashboard.occupied + store.admissions,
-    activity: [...store.activity, ...operationsDashboard.activity].slice(0, 3),
-  }),
-  getOwner: () => respond(ownerDashboard),
-  getHistory: () => respond([...store.activity, ...staffHistory]),
+  getStudentHome: () => call(() => studentHome(session.studentId)),
+  getOperations: () => { const s = getStaff(session.staffId); return call(() => opsDashboard(s.branchId, s.fullName)); },
+  getOwner: (f) => call(() => ownerDashboard(f ?? {}, session.ownerName)),
+  getHistory: () => { const s = getStaff(session.staffId); return call(() => activityFor(s.branchId)); },
 };
